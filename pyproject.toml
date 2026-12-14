@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "offline-voice-assistant"
+version = "0.1.0"
+description = "Local, bilingual (ES/EN) voice assistant with a two-stage wake word and a plasma orb"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "soundfile>=0.12"]
+
+[project.optional-dependencies]
+# Speech models (all MIT): wake-word features, Silero VAD and Whisper.
+audio = ["onnxruntime>=1.18", "faster-whisper==1.2.1"]
+# Kokoro voice. kokoro-onnx is MIT, but it pulls phonemizer and espeak-ng, which are GPL-3.0.
+# They are installed on your machine by this extra; none of their code is in this repository.
+tts = ["kokoro-onnx==0.6.1"]
+train = ["scikit-learn>=1.4"]
+dev = ["pytest>=8", "ruff>=0.5", "scikit-learn>=1.4"]
+
+[project.scripts]
+ova = "ova.cli:main"
+
+[tool.setuptools]
+packages = ["ova"]
+
+[tool.setuptools.package-data]
+ova = ["orb.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ISC"]
+
+[tool.ruff.lint.per-file-ignores]
+# The tools put tools/ on the import path through common.py.
+"tools/*.py" = ["E402", "I001"]

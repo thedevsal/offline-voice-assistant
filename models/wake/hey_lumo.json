@@ -1,0 +1,168 @@
+{
+ "validation_voices": [
+  "af_nicole",
+  "am_eric",
+  "bf_emma",
+  "bm_daniel",
+  "pm_santa",
+  "im_nicola"
+ ],
+ "evaluation_voices_never_used": [
+  "af_sky",
+  "am_puck",
+  "bf_lily",
+  "bm_lewis",
+  "em_santa",
+  "if_sara"
+ ],
+ "validation_positive_windows": 243,
+ "validation_negative_windows": 1704,
+ "user_clips": 0,
+ "windows": {
+  "0.5": {
+   "hit_pct": 90.5,
+   "false_window_pct": 0.059
+  },
+  "0.7": {
+   "hit_pct": 88.1,
+   "false_window_pct": 0.0
+  },
+  "0.8": {
+   "hit_pct": 87.2,
+   "false_window_pct": 0.0
+  },
+  "0.9": {
+   "hit_pct": 85.6,
+   "false_window_pct": 0.0
+  }
+ },
+ "detector": [
+  {
+   "threshold": 0.5,
+   "consecutive": 2,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 130,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.5,
+   "consecutive": 3,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 110,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.5,
+   "consecutive": 4,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 87,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.6,
+   "consecutive": 2,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 122,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.6,
+   "consecutive": 3,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 104,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.6,
+   "consecutive": 4,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 79,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.7,
+   "consecutive": 2,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 111,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.7,
+   "consecutive": 3,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 89,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.7,
+   "consecutive": 4,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 65,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.8,
+   "consecutive": 2,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 95,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.8,
+   "consecutive": 3,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 79,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.8,
+   "consecutive": 4,
+   "hits": 80,
+   "of": 81,
+   "false_fires": 55,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.9,
+   "consecutive": 2,
+   "hits": 81,
+   "of": 81,
+   "false_fires": 85,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.9,
+   "consecutive": 3,
+   "hits": 80,
+   "of": 81,
+   "false_fires": 63,
+   "negative_minutes": 8.9
+  },
+  {
+   "threshold": 0.9,
+   "consecutive": 4,
+   "hits": 78,
+   "of": 81,
+   "false_fires": 46,
+   "negative_minutes": 8.9
+  }
+ ],
+ "recommended": {
+  "threshold": 0.8,
+  "consecutive": 4,
+  "rule": "Operating point: hits within one of the best, then the fewest stage-1 false fires (stage 2 removes most)."
+ },
+ "train_seconds": 513.8,
+ "final_training_windows": 8028
+}

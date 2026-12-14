@@ -1,0 +1,23 @@
+# Copy to config.toml and pass with: ova --config config.toml run
+# Only the settings you change need to be here; everything else keeps its default.
+
+[backend]
+kind = "echo"                 # "echo" (default: nothing leaves the process) or "ollama"
+model = "qwen3:1.7b"
+url = "http://127.0.0.1:11434"  # loopback only; anything else is refused
+
+[wake]
+threshold = 0.8               # stage 1, per 80 ms chunk (picked on validation voices)
+consecutive = 4               # chunks in a row above the threshold
+
+[quiet_hours]
+enabled = true
+start = "23:30"
+end = "07:00"
+
+[tts.voices]
+es = "ef_dora"
+en = "af_heart"
+
+[orb]
+theme = "ember"               # ember, sage, dusk, lagoon, sand, frost
