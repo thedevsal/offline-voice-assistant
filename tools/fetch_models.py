@@ -11,8 +11,6 @@ from pathlib import Path
 OWW = "https://github.com/dscripka/openWakeWord/releases/download/v0.5.1/"
 KOKORO = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 FILES = {
-    "features/melspectrogram.onnx": (OWW + "melspectrogram.onnx",
-                                     "ba2b0e0f8b7b875369a2c89cb13360ff53bac436f2895cced9f479fa65eb176f"),
     "features/embedding_model.onnx": (OWW + "embedding_model.onnx",
                                       "70d164290c1d095d1d4ee149bc5e00543250a7316b59f31d056cff7bd3075c1f"),
     "kokoro/kokoro-v1.0.int8.onnx": (KOKORO + "kokoro-v1.0.int8.onnx",

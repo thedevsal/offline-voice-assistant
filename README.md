@@ -31,7 +31,7 @@ flowchart LR
 ## How it works
 
 - **Two-stage wake word.** Stage 1 is a small MLP (64-32 units, about 400 KB of plain numpy arrays)
-  over speech embeddings: a mel-spectrogram model and Google's speech-embedding model, both ONNX,
+  over speech embeddings: a log-mel spectrogram computed in numpy and Google's speech-embedding model (ONNX),
   one embedding every 80 ms. It must stay above its threshold for several chunks in a row. Stage 2
   re-checks every stage-1 fire with Whisper: the last 2.5 seconds are transcribed in both languages
   and must contain the wake word. Stage 1 is cheap and runs all the time; stage 2 costs about a
@@ -178,7 +178,7 @@ what `tools/fetch_models.py` downloads to your machine:
 | kokoro-onnx | MIT | pip dependency (`tts` extra) |
 | Kokoro-82M v1.0 weights and voices | Apache-2.0 | downloaded by `fetch_models.py` |
 | **phonemizer, espeak-ng** | **GPL-3.0** | **not in this repository.** kokoro-onnx uses them to turn text into phonemes; the `tts` extra installs them on your machine. If you redistribute a bundle that includes them, GPL terms apply to that bundle |
-| mel-spectrogram ONNX (openWakeWord release v0.5.1) | openWakeWord code is Apache-2.0 | downloaded; a fixed-parameter transform, not a trained model |
+| log-mel spectrogram (`ova/features.py`) | computed in this repository (MIT) | numpy; same parameters and output as openWakeWord's `melspectrogram.onnx` (max difference 6e-6), which is no longer downloaded |
 | speech-embedding ONNX (openWakeWord release v0.5.1) | Google's original model is Apache-2.0 (TF Hub `speech_embedding`); openWakeWord's README places its "included pre-trained models" under CC BY-NC-SA 4.0 | downloaded. Check this for commercial use: the wording does not single out the feature models |
 | openWakeWord pretrained wake-word models | CC BY-NC-SA 4.0 | **not used** |
 | the wake head in `models/wake/` | MIT (this repository) | trained here on Kokoro output only |
